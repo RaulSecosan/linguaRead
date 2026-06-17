@@ -1,0 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Literata", "Georgia", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-accent: #f59e0b;
+  --color-surface: #ffffff;
+  --color-surface-dark: #1e293b;
+  --color-bg: #f8fafc;
+  --color-bg-dark: #0f172a;
+  --color-text: #1e293b;
+  --color-text-dark: #f1f5f9;
+  --color-muted: #64748b;
+  --color-highlight: #fef08a;
+  --color-highlight-dark: #854d0e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.dark {
+  background: var(--color-bg-dark);
+  color: var(--color-text-dark);
+}
+
+.reader-content {
+  font-family: var(--font-serif);
+  line-height: 1.8;
+}
+
+.reader-content .word-token {
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background 0.15s;
+}
+
+.reader-content .word-token:hover {
+  background: rgba(37, 99, 235, 0.15);
+}
+
+.reader-content .word-highlight {
+  background: var(--color-highlight);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+body.dark .reader-content .word-highlight {
+  background: rgba(234, 179, 8, 0.35);
+  color: #fef08a;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: #475569;
+}
